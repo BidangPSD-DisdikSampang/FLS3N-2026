@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>FLS3N SD 2026 - Kab. Sampang | Live Jenis Lomba</title>
+    <!-- SheetJS (XLSX) untuk ekspor Excel -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            min-height: 100vh;
+            padding: 20px;
+            color: #f0f9ff;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(15, 25, 45, 0.75);
+            backdrop-filter: blur(14px);
+            border-radius: 48px;
+            border: 1px solid rgba(100, 150, 200, 0.4);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #FFD966, #6C9FFF);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .live-badge {
+            display: inline-block;
+            background: #dc2626;
+            padding: 5px 18px;
+            border-radius: 40px;
+            animation: pulse 1.5s infinite;
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            box-shadow: 0 0 8px rgba(220,38,38,0.6);
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.75; transform: scale(1.02); background: #ef4444; }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(20, 30, 50, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 28px;
+            padding: 20px 12px;
+            text-align: center;
+            border: 1px solid rgba(100, 150, 200, 0.3);
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            background: rgba(30, 45, 65, 0.8);
+            border-color: #6C9FFF;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #FFD966;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            opacity: 0.9;
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .filter-container {
+            background: rgba(10, 20, 35, 0.8);
+            border-radius: 28px;
+            padding: 20px 24px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(100,150,200,0.2);
+        }
+
+        .filter-title {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #FFD966;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .export-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .excel-btn {
+            background: linear-gradient(135deg, #1e6b3b, #0f4c2d);
+            border: none;
+            padding: 8px 22px;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .excel-btn:hover {
+            background: linear-gradient(135deg, #2a8a4a, #1a6a3a);
+            transform: scale(1.02);
+        }
+
+        .filter-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-bottom: 20px;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-size: 0.8rem;
+            margin-bottom: 8px;
+            color: #FFD966;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .filter-select {
+            width: 100%;
+            background: rgba(20, 40, 55, 0.95);
+            border: 1px solid rgba(100, 150, 200, 0.5);
+            padding: 12px 16px;
+            border-radius: 20px;
+            color: #f0f9ff;
+            font-size: 0.9rem;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .filter-select:hover,
+        .filter-select:focus {
+            border-color: #6C9FFF;
+            background: #1f3a4e;
+            box-shadow: 0 0 0 2px rgba(108,159,255,0.2);
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 14px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .reset-btn,
+        .apply-btn {
+            padding: 8px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border: none;
+            backdrop-filter: blur(4px);
+        }
+
+        .reset-btn {
+            background: rgba(220, 38, 38, 0.25);
+            border: 1px solid rgba(220, 38, 38, 0.6);
+            color: #ffb4b4;
+        }
+
+        .reset-btn:hover {
+            background: rgba(220, 38, 38, 0.5);
+            color: white;
+            transform: scale(0.98);
+        }
+
+        .apply-btn {
+            background: rgba(34, 197, 94, 0.25);
+            border: 1px solid rgba(34, 197, 94, 0.7);
+            color: #bcf0c2;
+        }
+
+        .apply-btn:hover {
+            background: rgba(34, 197, 94, 0.5);
+            color: white;
+            transform: scale(0.98);
+        }
+
+        .filter-info {
+            font-size: 0.8rem;
+            background: rgba(0, 0, 0, 0.35);
+            padding: 10px 18px;
+            border-radius: 32px;
+            margin-top: 15px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .table-container {
+            background: rgba(10, 20, 35, 0.8);
+            border-radius: 28px;
+            padding: 20px;
+            overflow-x: auto;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th,
+        td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            vertical-align: middle;
+        }
+
+        th {
+            background: rgba(100, 150, 200, 0.15);
+            font-weight: 700;
+            color: #FFD966;
+            font-size: 0.85rem;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* 7 WARNA UNTUK SETIAP Jenis Lomba FLS3N */
+        .badge-lomba {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-align: center;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+        }
+        .badge-kriya { background: linear-gradient(120deg, #8B5CF6, #6D28D9); }
+        .badge-cerita { background: linear-gradient(120deg, #EC4899, #BE185D); }
+        .badge-tari { background: linear-gradient(120deg, #F59E0B, #B45309); }
+        .badge-dongeng { background: linear-gradient(120deg, #10B981, #047857); }
+        .badge-pantomim { background: linear-gradient(120deg, #3B82F6, #1D4ED8); }
+        .badge-menyanyi { background: linear-gradient(120deg, #EF4444, #B91C1C); }
+        .badge-gambar { background: linear-gradient(120deg, #14B8A6, #0F766E); }
+
+        .refresh-btn {
+            background: rgba(100, 150, 200, 0.2);
+            border: 1px solid rgba(100, 150, 200, 0.5);
+            padding: 6px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            color: #6C9FFF;
+            transition: all 0.2s;
+            font-weight: bold;
+            font-size: 0.8rem;
+            margin-left: 12px;
+        }
+
+        .refresh-btn:hover {
+            background: rgba(100, 150, 200, 0.35);
+            transform: scale(1.02);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
+
+        .refresh-time {
+            color: #FFD966;
+            font-weight: bold;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            padding: 12px 24px;
+            border-radius: 50px;
+            z-index: 1100;
+            animation: slideIn 0.25s ease;
+            font-weight: bold;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            font-size: 0.85rem;
+        }
+
+        .toast-success {
+            background: #1e6f3f;
+            border-left: 5px solid #a3e9b0;
+        }
+
+        .toast-error {
+            background: #b91c1c;
+            border-left: 5px solid #ffb4a2;
+        }
+
+        .toast-info {
+            background: #0e6b8c;
+            border-left: 5px solid #9cdbff;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-style: italic;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            color: #cbd5e1;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 12px;
+            }
+            .filter-grid {
+                flex-direction: column;
+                gap: 12px;
+            }
+            th, td {
+                font-size: 0.7rem;
+                padding: 8px 6px;
+            }
+            .stat-number {
+                font-size: 1.4rem;
+            }
+            .export-group {
+                margin-top: 8px;
+            }
+            .filter-title {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+                gap: 10px;
+            }
+            .stat-label {
+                font-size: 0.6rem;
+            }
+        }
+
+        button {
+            background: none;
+            border: none;
+        }
+        .header-sub {
+            font-size: 1rem;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🎭🎨 FLS3N SD 2026</h1>
+        <h2 class="header-sub">KABUPATEN SAMPANG | FULL ONLINE</h2>
+        <div class="live-badge">🔴 LIVE SYNC GOOGLE SHEETS</div>
+        <p style="margin-top: 12px;">⏱️ Last sync: <span id="lastUpdate" class="refresh-time">--:--:--</span></p>
+    </div>
+
+    <div class="stats-grid" id="statsGrid">
+        <div class="loading">Memuat statistik online...</div>
+    </div>
+
+    <div class="filter-container">
+        <div class="filter-title">
+            <span>🔍 Filter Data Real-time (7 Jenis Lomba Seni & Budaya)</span>
+            <div class="export-group">
+                <button id="exportExcelBtn" class="excel-btn">📎 Ekspor ke Excel (XLSX)</button>
+            </div>
+        </div>
+        <div class="filter-grid">
+            <div class="filter-group">
+                <label>📍 Kecamatan</label>
+                <select id="kecamatanFilter" class="filter-select">
+                    <option value="all">🏘️ Semua Kecamatan</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>🎭 Jenis Lomba</label>
+                <select id="kategoriFilter" class="filter-select">
+                    <option value="all">🏷️ Semua Jenis Lomba</option>
+                    <option value="Kriya">🎨 Kriya</option>
+                    <option value="Menulis Cerita">📝 Menulis Cerita</option>
+                    <option value="Tari">💃 Tari</option>
+                    <option value="Mendongeng">📖 Mendongeng</option>
+                    <option value="Pantomim">🎭 Pantomim</option>
+                    <option value="Menyanyi Solo">🎤 Menyanyi Solo</option>
+                    <option value="Gambar Bercerita">🖌️ Gambar Bercerita</option>
+                </select>
+            </div>
+        </div>
+        <div class="filter-actions">
+            <button class="apply-btn" id="applyFilterBtn">✓ Terapkan Filter</button>
+            <button class="reset-btn" id="resetFilterBtn">↺ Reset Semua Filter</button>
+        </div>
+        <div class="filter-info" id="filterInfo">
+            Menampilkan semua data online
+        </div>
+    </div>
+
+    <div class="table-container">
+        <h3>📋 DAFTAR PESERTA FLS3N SD 2026 
+            <button class="refresh-btn" id="manualRefreshBtn">⟳ Refresh Sekarang</button>
+        </h3>
+        <div style="overflow-x: auto;">
+            <table id="dataTable">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Siswa</th>
+                        <th>Asal Sekolah</th>
+                        <th>Kecamatan</th>
+                        <th>Jenis Lomba</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr><td colspan="5" class="loading">🔄 Menghubungkan ke Google Spreadsheet (Online Mode)...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>⚡ Mode Full Online | Auto-refresh setiap 30 detik | Data langsung dari Google Form FLS3N Kab. Sampang</p>
+        <p>🎭 7 Jenis Lomba Seni & Budaya: Kriya | Menulis Cerita | Tari | Mendongeng | Pantomim | Menyanyi Solo | Gambar Bercerita</p>
+    </div>
+</div>
+
+<script>
+    // ======================== FLS3N SD 2026 - FULL ONLINE MODE (7 Jenis Lomba) ========================
+    const API_URL = "https://script.google.com/macros/s/AKfycbyVB7Yb1fRhCiAvhRspcyG09K_uElvU1ghLMRHi7PgjN0ckdICtlbWyZSAiTuMnPeDq/exec";
+    
+    let masterData = [];
+    let filteredMaster = [];
+    let autoInterval;
+    
+    let activeFilters = {
+        kecamatan: "all",
+        kategori: "all"
+    };
+    
+    // DAFTAR Jenis Lomba (7 item)
+    const VALID_BRANCHES = ["Kriya", "Menulis Cerita", "Tari", "Mendongeng", "Pantomim", "Menyanyi Solo", "Gambar Bercerita"];
+    
+    function safeString(value) {
+        if (value === null || value === undefined) return "";
+        if (typeof value === "string") return value.trim();
+        if (typeof value === "number") return value.toString();
+        if (typeof value === "boolean") return value ? "Ya" : "Tidak";
+        if (typeof value === "object") return JSON.stringify(value);
+        return String(value);
+    }
+    
+    // Normalisasi untuk mapping data dari Google Sheets ke 7 Jenis Lomba
+    function normalizeBranch(rawValue) {
+        let cleaned = safeString(rawValue).toLowerCase().trim();
+        
+        if (cleaned.includes("kriya") || cleaned === "kriya") return "Kriya";
+        if (cleaned.includes("menulis cerita") || cleaned.includes("menulis") || cleaned === "menulis cerita") return "Menulis Cerita";
+        if (cleaned.includes("tari") || cleaned === "tari" || cleaned.includes("menari")) return "Tari";
+        if (cleaned.includes("mendongeng") || cleaned === "mendongeng" || cleaned.includes("dongeng")) return "Mendongeng";
+        if (cleaned.includes("pantomim") || cleaned === "pantomim") return "Pantomim";
+        if (cleaned.includes("menyanyi") || cleaned.includes("nyanyi") || cleaned.includes("solo") || cleaned === "menyanyi solo") return "Menyanyi Solo";
+        if (cleaned.includes("gambar bercerita") || cleaned.includes("gambar") || cleaned === "gambar bercerita") return "Gambar Bercerita";
+        
+        if (VALID_BRANCHES.includes(rawValue)) return rawValue;
+        return rawValue;
+    }
+    
+    function escapeHtml(str) {
+        const s = safeString(str);
+        return s.replace(/[&<>]/g, function(m) {
+            if (m === "&") return "&amp;";
+            if (m === "<") return "&lt;";
+            if (m === ">") return "&gt;";
+            return m;
+        });
+    }
+    
+    function showToast(message, type = "info") {
+        const existingToasts = document.querySelectorAll('.toast');
+        if (existingToasts.length > 3) existingToasts[0]?.remove();
+        const toast = document.createElement("div");
+        toast.className = `toast toast-${type}`;
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = "0";
+            setTimeout(() => toast.remove(), 300);
+        }, 3200);
+    }
+    
+    // Fetch data dari Google Sheets
+    async function fetchOnlineData() {
+        try {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 15000);
+            const response = await fetch(API_URL, {
+                method: "GET",
+                cache: "no-store",
+                mode: "cors",
+                headers: { "Accept": "application/json" },
+                signal: controller.signal
+            });
+            clearTimeout(timeoutId);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const result = await response.json();
+            
+            if (result && result.success === true && Array.isArray(result.data)) {
+                masterData = result.data
+                    .map(row => {
+                        const namaSiswa = safeString(row.namaSiswa || row.nama_siswa || row.siswa || row.NamaSiswa || row.Nama_Siswa || row.Nama);
+                        const asalSekolah = safeString(row.asalSekolah || row.asal_sekolah || row.namaLembaga || row.sekolah || row.Sekolah || row.NamaLembaga);
+                        const kecamatan = safeString(row.kecamatan || row.Kecamatan || row.kec);
+                        let rawLomba = safeString(row.lomba || row.Lomba || row.cabang || row.Cabang || row.olahraga || row.bidang || row.jenis || "");
+                        let bidangLomba = normalizeBranch(rawLomba);
+                        
+                        if (namaSiswa === "" && asalSekolah === "") return null;
+                        return {
+                            namaSiswa: namaSiswa || "Tidak diketahui",
+                            asalSekolah: asalSekolah || "Tidak diketahui",
+                            kecamatan: kecamatan || "Tidak diketahui",
+                            lomba: bidangLomba || "Belum ditentukan"
+                        };
+                    })
+                    .filter(item => item !== null);
+                
+                if (masterData.length === 0) {
+                    showToast("⚠️ Belum ada data peserta FLS3N", "info");
+                } else {
+                    const validCount = masterData.filter(d => VALID_BRANCHES.includes(d.lomba)).length;
+                    showToast(`✅ Sync sukses: ${masterData.length} peserta (${validCount} terdaftar di 7 Jenis Lomba)`, "success");
+                }
+                updateKecamatanDropdown();
+                applyFiltersAndRender();
+                updateLastSyncTime();
+            } else {
+                throw new Error(result?.error || "Format respons API tidak sesuai");
+            }
+        } catch (err) {
+            console.error("Gagal fetch online:", err);
+            showToast(`⚠️ Gagal mengambil data online: ${err.message}`, "error");
+            masterData = [];
+            updateKecamatanDropdown();
+            applyFiltersAndRender();
+            updateLastSyncTime();
+        }
+    }
+    
+    function updateKecamatanDropdown() {
+        const kecSet = new Set();
+        masterData.forEach(item => {
+            if (item.kecamatan && item.kecamatan !== "" && item.kecamatan !== "Tidak diketahui") 
+                kecSet.add(item.kecamatan);
+        });
+        const sorted = Array.from(kecSet).sort((a,b) => a.localeCompare(b, 'id'));
+        const selectElem = document.getElementById("kecamatanFilter");
+        if (!selectElem) return;
+        let options = `<option value="all">🏘️ Semua Kecamatan</option>`;
+        sorted.forEach(kec => {
+            const count = masterData.filter(d => d.kecamatan === kec).length;
+            options += `<option value="${escapeHtml(kec)}">📍 ${escapeHtml(kec)} (${count})</option>`;
+        });
+        selectElem.innerHTML = options;
+        if (activeFilters.kecamatan !== "all" && sorted.includes(activeFilters.kecamatan)) {
+            selectElem.value = activeFilters.kecamatan;
+        } else {
+            selectElem.value = "all";
+            activeFilters.kecamatan = "all";
+        }
+    }
+    
+    function applyFiltersAndRender() {
+        const kecFilterVal = document.getElementById("kecamatanFilter")?.value || "all";
+        const branchFilterVal = document.getElementById("kategoriFilter")?.value || "all";
+        activeFilters.kecamatan = kecFilterVal;
+        activeFilters.kategori = branchFilterVal;
+        
+        filteredMaster = masterData.filter(item => {
+            if (activeFilters.kecamatan !== "all" && item.kecamatan !== activeFilters.kecamatan) return false;
+            if (activeFilters.kategori !== "all" && item.lomba !== activeFilters.kategori) return false;
+            return true;
+        });
+        
+        renderStatCards();
+        renderTable();
+        updateFilterInfoText();
+    }
+    
+    function getBranchClass(branch) {
+        if (branch === "Kriya") return "badge-kriya";
+        if (branch === "Menulis Cerita") return "badge-cerita";
+        if (branch === "Tari") return "badge-tari";
+        if (branch === "Mendongeng") return "badge-dongeng";
+        if (branch === "Pantomim") return "badge-pantomim";
+        if (branch === "Menyanyi Solo") return "badge-menyanyi";
+        if (branch === "Gambar Bercerita") return "badge-gambar";
+        return "";
+    }
+    
+    function renderStatCards() {
+        const total = filteredMaster.length;
+        let kriyaCount = 0, ceritaCount = 0, tariCount = 0, dongengCount = 0, pantomimCount = 0, menyanyiCount = 0, gambarCount = 0, otherCount = 0;
+        
+        filteredMaster.forEach(item => {
+            switch(item.lomba) {
+                case "Kriya": kriyaCount++; break;
+                case "Menulis Cerita": ceritaCount++; break;
+                case "Tari": tariCount++; break;
+                case "Mendongeng": dongengCount++; break;
+                case "Pantomim": pantomimCount++; break;
+                case "Menyanyi Solo": menyanyiCount++; break;
+                case "Gambar Bercerita": gambarCount++; break;
+                default: otherCount++;
+            }
+        });
+        
+        const uniqueKec = new Set(filteredMaster.map(d => d.kecamatan).filter(k => k && k !== "" && k !== "Tidak diketahui")).size;
+        
+        let statsHtml = `
+            <div class="stat-card"><div class="stat-number">${total}</div><div class="stat-label">Total Peserta</div></div>
+            <div class="stat-card"><div class="stat-number">${uniqueKec}</div><div class="stat-label">Kecamatan Aktif</div></div>
+            <div class="stat-card"><div class="stat-number">${kriyaCount}</div><div class="stat-label">🎨 Kriya</div></div>
+            <div class="stat-card"><div class="stat-number">${ceritaCount}</div><div class="stat-label">📝 Menulis Cerita</div></div>
+            <div class="stat-card"><div class="stat-number">${tariCount}</div><div class="stat-label">💃 Tari</div></div>
+            <div class="stat-card"><div class="stat-number">${dongengCount}</div><div class="stat-label">📖 Mendongeng</div></div>
+            <div class="stat-card"><div class="stat-number">${pantomimCount}</div><div class="stat-label">🎭 Pantomim</div></div>
+            <div class="stat-card"><div class="stat-number">${menyanyiCount}</div><div class="stat-label">🎤 Menyanyi Solo</div></div>
+            <div class="stat-card"><div class="stat-number">${gambarCount}</div><div class="stat-label">🖌️ Gambar Bercerita</div></div>
+        `;
+        if (otherCount > 0) {
+            statsHtml += `<div class="stat-card"><div class="stat-number">${otherCount}</div><div class="stat-label">⚙️ Lainnya</div></div>`;
+        }
+        document.getElementById("statsGrid").innerHTML = statsHtml;
+    }
+    
+    function renderTable() {
+        const tbody = document.getElementById("tableBody");
+        if (!tbody) return;
+        if (filteredMaster.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" class="empty-state">📭 Tidak ada data peserta sesuai filter (7 Jenis Lomba: Kriya, Menulis Cerita, Tari, Mendongeng, Pantomim, Menyanyi Solo, Gambar Bercerita)</td></tr>`;
+            return;
+        }
+        let rows = "";
+        filteredMaster.forEach((item, idx) => {
+            let branchClass = getBranchClass(item.lomba);
+            let badgeBranchClass = branchClass ? `badge-lomba ${branchClass}` : `badge-lomba`;
+            rows += `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td><strong>${escapeHtml(item.namaSiswa)}</strong></td>
+                    <td>${escapeHtml(item.asalSekolah)}</td>
+                    <td>${escapeHtml(item.kecamatan)}</td>
+                    <td><span class="${badgeBranchClass}">${escapeHtml(item.lomba)}</span></td>
+                </tr>
+            `;
+        });
+        tbody.innerHTML = rows;
+    }
+    
+    function updateFilterInfoText() {
+        const infoDiv = document.getElementById("filterInfo");
+        if (!infoDiv) return;
+        let filterDesc = [];
+        if (activeFilters.kecamatan !== "all") filterDesc.push(`Kec: ${activeFilters.kecamatan}`);
+        if (activeFilters.kategori !== "all") filterDesc.push(`Jenis Lomba: ${activeFilters.kategori}`);
+        const showing = filteredMaster.length;
+        const totalAll = masterData.length;
+        if (filterDesc.length === 0) {
+            infoDiv.innerHTML = `📊 Menampilkan semua data peserta (${showing} dari ${totalAll} peserta) - 7 Jenis Lomba: Kriya, Menulis Cerita, Tari, Mendongeng, Pantomim, Menyanyi Solo, Gambar Bercerita`;
+        } else {
+            infoDiv.innerHTML = `🎯 Filter: ${filterDesc.join(" | ")} | ${showing} dari ${totalAll} peserta`;
+        }
+    }
+    
+    function resetFilters() {
+        document.getElementById("kecamatanFilter").value = "all";
+        document.getElementById("kategoriFilter").value = "all";
+        activeFilters.kecamatan = "all";
+        activeFilters.kategori = "all";
+        applyFiltersAndRender();
+        showToast("🔄 Semua filter direset (menampilkan seluruh Jenis Lomba)", "info");
+    }
+    
+    function updateLastSyncTime() {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString("id-ID");
+        const dateStr = now.toLocaleDateString("id-ID");
+        document.getElementById("lastUpdate").innerText = `${dateStr} ${timeStr}`;
+    }
+    
+    function manualRefresh() {
+        showToast("🔄 Memuat ulang data dari Google Sheets...", "info");
+        fetchOnlineData().catch(e => console.warn(e));
+    }
+    
+    // ========== EKSPOR KE EXCEL (XLSX) ==========
+    function exportToExcel() {
+        if (filteredMaster.length === 0) {
+            showToast("⚠️ Tidak ada data untuk diekspor. Terapkan filter atau pastikan data tersedia.", "error");
+            return;
+        }
+        
+        const excelData = [];
+        excelData.push(["No", "Nama Siswa", "Asal Sekolah", "Kecamatan", "Jenis Lomba"]);
+        
+        filteredMaster.forEach((item, idx) => {
+            excelData.push([
+                idx + 1,
+                item.namaSiswa,
+                item.asalSekolah,
+                item.kecamatan,
+                item.lomba
+            ]);
+        });
+        
+        const now = new Date();
+        const timestamp = now.toLocaleString("id-ID");
+        excelData.push([]);
+        excelData.push(["📅 Ekspor Data FLS3N SD 2026 - Kab. Sampang"]);
+        excelData.push([`Tanggal & Waktu Ekspor: ${timestamp}`]);
+        excelData.push([`Total Peserta (filter aktif): ${filteredMaster.length} peserta`]);
+        if (activeFilters.kecamatan !== "all") excelData.push([`Filter Kecamatan: ${activeFilters.kecamatan}`]);
+        if (activeFilters.kategori !== "all") excelData.push([`Filter Jenis Lomba: ${activeFilters.kategori}`]);
+        
+        const ws = XLSX.utils.aoa_to_sheet(excelData);
+        ws['!cols'] = [{wch:6},{wch:28},{wch:30},{wch:22},{wch:28}];
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "Data_FLS3N_Sampang");
+        
+        const datePart = now.toISOString().slice(0,19).replace(/:/g, '-');
+        let fileName = `FLS3N_Sampang_${datePart}.xlsx`;
+        if (activeFilters.kecamatan !== "all" || activeFilters.kategori !== "all") {
+            fileName = `FLS3N_Filtered_${datePart}.xlsx`;
+        }
+        
+        XLSX.writeFile(wb, fileName);
+        showToast(`✅ Ekspor berhasil! File: ${fileName} (${filteredMaster.length} baris data)`, "success");
+    }
+    
+    function startAutoRefresh() {
+        if (autoInterval) clearInterval(autoInterval);
+        autoInterval = setInterval(() => {
+            fetchOnlineData().catch(err => console.warn("Auto-refresh gagal", err));
+        }, 30000);
+    }
+    
+    function bindEvents() {
+        document.getElementById("applyFilterBtn").addEventListener("click", () => applyFiltersAndRender());
+        document.getElementById("resetFilterBtn").addEventListener("click", () => resetFilters());
+        document.getElementById("manualRefreshBtn").addEventListener("click", () => manualRefresh());
+        document.getElementById("exportExcelBtn").addEventListener("click", () => exportToExcel());
+        
+        document.getElementById("kecamatanFilter").addEventListener("change", () => applyFiltersAndRender());
+        document.getElementById("kategoriFilter").addEventListener("change", () => applyFiltersAndRender());
+    }
+    
+    async function init() {
+        bindEvents();
+        await fetchOnlineData();
+        startAutoRefresh();
+    }
+    
+    init();
+</script>
+</body>
+</html>
